@@ -16,3 +16,10 @@ internal actual val GeistMono = FontFamily(
     Font("geist_mono_regular.ttf", FontWeight.Normal),
     Font("geist_mono_medium.ttf", FontWeight.Medium),
 )
+
+/** Spectral, the Arasaka serif: the face the body is set in. */
+internal actual val Spectral = FontFamily(
+    Font("spectral_regular.ttf", FontWeight.Normal),
+    Font("spectral_medium.ttf", FontWeight.Medium),
+    Font("spectral_semibold.ttf", FontWeight.SemiBold),
+)

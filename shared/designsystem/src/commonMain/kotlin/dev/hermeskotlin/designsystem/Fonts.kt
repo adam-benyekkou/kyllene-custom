@@ -7,3 +7,6 @@ internal expect val Geist: FontFamily
 
 /** Geist Mono at 400 and 500, for commands, paths, durations and token counts. */
 internal expect val GeistMono: FontFamily
+
+/** Spectral at 400, 500 and 600: the Arasaka serif the body is set in. */
+internal expect val Spectral: FontFamily
