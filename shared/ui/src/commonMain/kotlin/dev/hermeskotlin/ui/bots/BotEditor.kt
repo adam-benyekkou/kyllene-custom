@@ -239,13 +239,13 @@ fun BotEditor(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
-                            Button(stringResource(Res.string.bots_photo_choose)) { pickPicture() }
+                            Button(stringResource(Res.string.bots_photo_choose), onClick = { pickPicture() })
                             if (bot.hasAvatar || picture != null) {
-                                Button(stringResource(Res.string.bots_photo_remove)) {
+                                Button(stringResource(Res.string.bots_photo_remove), onClick = {
                                     picture = null
                                     pictureError = null
                                     onSetAvatar(null)
-                                }
+                                })
                             }
                         }
                         Text(
