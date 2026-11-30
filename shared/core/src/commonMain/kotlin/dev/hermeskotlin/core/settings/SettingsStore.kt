@@ -16,8 +16,8 @@ import kotlinx.serialization.Serializable
 
 enum class ThemeMode { System, Light, Dark }
 
-/** The accent [AppSettings.accent] starts with: Desktop's blue. */
-const val DEFAULT_ACCENT = "Blue"
+/** The accent [AppSettings.accent] starts with: Arasaka red. */
+const val DEFAULT_ACCENT = "Red"
 
 /** How much bigger or smaller than the system font size the app draws text. */
 enum class TextSize(val scale: Float) {
