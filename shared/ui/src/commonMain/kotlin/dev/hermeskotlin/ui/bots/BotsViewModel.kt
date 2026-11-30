@@ -718,6 +718,28 @@ class BotsViewModel(
         return null
     }
 
+    /**
+     * Sets [name]'s picture, or removes it when [image] is null, then reads the avatar back so every face,
+     * notification and shortcut shows the new one at once. [onSaved] gets a sentence when it failed.
+     */
+    fun setAvatar(name: String, image: ByteArray?, onSaved: (String?) -> Unit = {}) {
+        viewModelScope.launch {
+            val failure = runCatching {
+                if (image == null) api.clearAvatar(name) else api.setAvatar(name, image)
+            }.exceptionOrNull()
+            avatarsAsked.remove(name)
+            _avatars.update { it - name }
+            if (failure == null) {
+                val bytes = runCatching { api.avatar(name) }.getOrNull()
+                if (bytes != null) {
+                    avatarsAsked.add(name)
+                    _avatars.update { it + (name to bytes) }
+                }
+            }
+            onSaved(failure?.message)
+        }
+    }
+
     private fun loadAvatars(bots: List<Bot>) {
         val wanted = bots.filter { it.hasAvatar && avatarsAsked.add(it.name) }
         // A picture taken away on another client: draw the shape again.

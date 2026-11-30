@@ -8,19 +8,20 @@ import androidx.compose.ui.graphics.Color
  * Kept apart from HermesTheme.kt, which loads the fonts, so tests can read the colors without Android resources.
  */
 internal object Palette {
-    val Bg = Color(0xFF0A0A0C)
-    val Surface = Color(0xFF16161A)
-    val Surface2 = Color(0xFF1C1C22)
-    val Surface3 = Color(0xFF232329)
-    val Well = Color(0xFF121215)
-    val Thumb = Color(0xFF2C2C33)
-    val Sheet = Color(0xFF18181D)
-    val Line = Color.White.copy(alpha = 0.07f)
-    val LineStrong = Color.White.copy(alpha = 0.12f)
-    val Text = Color(0xFFF4F4F6)
-    val Text2 = Color(0xFFD4D4D8)
-    val Text4 = Color(0xFF8A8A94)
-    val Text5 = Color(0xFF6B6B75)
+    // Arasaka: graphite pulled toward red, hairlines cut in corporate red.
+    val Bg = Color(0xFF070507)
+    val Surface = Color(0xFF121014)
+    val Surface2 = Color(0xFF1A1418)
+    val Surface3 = Color(0xFF241A1E)
+    val Well = Color(0xFF0C0A0C)
+    val Thumb = Color(0xFF3A2A2F)
+    val Sheet = Color(0xFF140F12)
+    val Line = Color(0xFFE4002B).copy(alpha = 0.16f)
+    val LineStrong = Color(0xFFE4002B).copy(alpha = 0.30f)
+    val Text = Color(0xFFF4EEEA)
+    val Text2 = Color(0xFFD6C9C4)
+    val Text4 = Color(0xFFA29291)
+    val Text5 = Color(0xFF7C6C6C)
 
     val LightBg = Color(0xFFF7F7F9)
     val LightSurface = Color(0xFFFFFFFF)
@@ -35,11 +36,11 @@ internal object Palette {
     val LightText5 = Color(0xFF8E8E98)
 
     // Pure black keeps the graphite steps, each pulled a little toward black.
-    val BlackSurface = Color(0xFF111114)
-    val BlackSurface2 = Color(0xFF17171C)
-    val BlackSurface3 = Color(0xFF1E1E24)
-    val BlackWell = Color(0xFF0C0C0E)
-    val BlackSheet = Color(0xFF141418)
+    val BlackSurface = Color(0xFF0F0B0D)
+    val BlackSurface2 = Color(0xFF170F12)
+    val BlackSurface3 = Color(0xFF211518)
+    val BlackWell = Color(0xFF090607)
+    val BlackSheet = Color(0xFF120C0E)
 
     val Danger = Color(0xFFF85149)
     val Success = Color(0xFF3FB950)

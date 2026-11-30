@@ -124,6 +124,13 @@
     <string name="bots_start_fresh_title">Start fresh with %1$s?</string>
     <string name="bots_start_fresh_detail">%1$s’s chat is archived and a new, empty one begins. %1$s keeps its memory, skills and settings, and the old chat stays on the gateway, archived.</string>
     <string name="bots_edit_named">Edit %1$s</string>
+    <string name="bots_photo">Photo</string>
+    <string name="bots_photo_choose">Choose a picture</string>
+    <string name="bots_photo_remove">Remove the picture</string>
+    <string name="bots_photo_hint">Cropped to 256 px, 2 MB at most.</string>
+    <string name="bots_photo_too_large">That picture is too large.</string>
+    <string name="bots_photo_read_failed">That picture can’t be read.</string>
+    <string name="bots_photo_dialog_title">Bot picture</string>
     <string name="bots_face">Face</string>
     <string name="bots_shape_circle">Circle</string>
     <string name="bots_shape_squircle">Squircle</string>

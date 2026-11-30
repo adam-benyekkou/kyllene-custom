@@ -141,6 +141,8 @@ fun BotEditor(
     onCapabilities: () -> Unit = {},
     /** Opens the bot's own Hermes settings. */
     onConfig: () -> Unit = {},
+    /** Sets the bot's picture, or removes it when given null. */
+    onSetAvatar: (ByteArray?) -> Unit = {},
 ) {
     PlatformBackHandler(enabled = busy == null, onBack = onBack)
     val meta = bot?.meta ?: BotMeta()
@@ -153,6 +155,16 @@ fun BotEditor(
     val current = remember(bot) { bot?.let(::botLook) }
     var shape by remember { mutableStateOf(current?.shape) }
     var color by remember { mutableStateOf(current?.color) }
+    var picture by remember(bot?.name) { mutableStateOf<ByteArray?>(null) }
+    var pictureError by remember(bot?.name) { mutableStateOf<String?>(null) }
+    val pickPicture = rememberBotPicturePicker(
+        onPicked = { picked ->
+            picture = picked
+            pictureError = null
+            onSetAvatar(picked)
+        },
+        onError = { pictureError = it },
+    )
     var typedName by remember { mutableStateOf("") }
     LaunchedEffect(name) { snapshotFlow { name.text.toString() }.collect { typedName = it } }
     LaunchedEffect(bot) {
@@ -197,7 +209,7 @@ fun BotEditor(
                 verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
                 Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {
-                    BotAvatar(preview, picture = null, size = 72.dp)
+                    BotAvatar(preview, picture = picture, size = 72.dp)
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     SectionLabel(stringResource(Res.string.bots_face))
@@ -218,6 +230,29 @@ fun BotEditor(
                                 Box(Modifier.size(28.dp).background(Color(0xFF000000 or swatch.toLong()), CircleShape))
                             }
                         }
+                    }
+                }
+                if (bot != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SectionLabel(stringResource(Res.string.bots_photo))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            Button(stringResource(Res.string.bots_photo_choose)) { pickPicture() }
+                            if (bot.hasAvatar || picture != null) {
+                                Button(stringResource(Res.string.bots_photo_remove)) {
+                                    picture = null
+                                    pictureError = null
+                                    onSetAvatar(null)
+                                }
+                            }
+                        }
+                        Text(
+                            pictureError ?: stringResource(Res.string.bots_photo_hint),
+                            style = Theme[typography][caption],
+                            color = Theme[colors][textTertiary],
+                        )
                     }
                 }
                 if (bot == null) {

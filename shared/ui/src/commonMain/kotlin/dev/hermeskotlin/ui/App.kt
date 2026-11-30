@@ -1054,6 +1054,7 @@ private fun Home(route: Route.Chat, app: AppViewModel, onOpenGateways: () -> Uni
             onPickModel = { pickingModel = true },
             onCapabilities = { capabilitiesOpen = true },
             onConfig = { configOpen = true },
+            onSetAvatar = { image -> target.bot?.let { bots.setAvatar(it.name, image) } },
         )
         live?.let { bot ->
             ModelSheet(

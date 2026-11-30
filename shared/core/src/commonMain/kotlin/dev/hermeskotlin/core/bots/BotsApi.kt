@@ -40,6 +40,36 @@ class BotsApi(private val connection: GatewayConnection) : BotChatBackend {
     }
 
     /**
+     * Replaces [name]'s picture (`profiles.set_asset`), the way Desktop uploads one: at most 2 MB, PNG, JPEG or
+     * WebP, 256 px. The metadata then says the avatar is a photo, so the face stops being drawn.
+     */
+    @OptIn(ExperimentalEncodingApi::class)
+    suspend fun setAvatar(name: String, image: ByteArray) {
+        client().request(
+            "profiles.set_asset",
+            buildJsonObject {
+                put("name", name)
+                put("asset", "avatar")
+                put("data", "data:image/jpeg;base64," + Base64.encode(image))
+            },
+        )
+        updateMeta(name, mapOf("imageKind" to JsonPrimitive("photo")))
+    }
+
+    /** Takes [name]'s picture away (`profiles.set_asset {clear}`), so its shape is drawn again. */
+    suspend fun clearAvatar(name: String) {
+        client().request(
+            "profiles.set_asset",
+            buildJsonObject {
+                put("name", name)
+                put("asset", "avatar")
+                put("clear", JsonPrimitive(true))
+            },
+        )
+        updateMeta(name, mapOf("imageKind" to JsonPrimitive("shape")))
+    }
+
+    /**
      * Changes some of [name]'s Bot Mode fields (null removes one), the way Desktop writes them: the gateway
      * merges `ui_meta` per top-level key, so the whole `hermes-bots` block goes, read fresh and named by its
      * revision so a concurrent edit from Desktop isn't overwritten; a lost race reads again and retries.

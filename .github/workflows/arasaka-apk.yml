@@ -1,0 +1,48 @@
+# Builds the Arasaka fork's debug APK on GitHub's own runners, since the upstream workflows target Namespace
+# machines that only the upstream repository has.
+name: Arasaka APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arasaka]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # JetBrains Runtime, as upstream: the Gradle daemon properties ask for it.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: jetbrains
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Android SDK 37
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-37.1" "build-tools;37.1.0" ||
+            "$sdkmanager" "platforms;android-37.1" ||
+            "$sdkmanager" "platforms;android-37" "build-tools;37.0.0" ||
+            true
+          "$sdkmanager" --list_installed | grep -i "platforms;android-3" || true
+
+      # The design system's contrast tests cover the new red accent and the darker surfaces.
+      - name: Contrast tests
+        run: >
+          ./gradlew --no-daemon
+          -Dorg.gradle.jvmargs="-Xmx4g"
+          :shared:designsystem:testAndroidHostTest
+
+      - name: Build debug APK
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx6g" :androidApp:assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kyllene-arasaka-debug
+          path: androidApp/build/outputs/apk/debug/*.apk

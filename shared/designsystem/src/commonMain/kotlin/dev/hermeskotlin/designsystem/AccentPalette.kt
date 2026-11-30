@@ -48,10 +48,13 @@ class AccentPalette private constructor(
         val Pink = mixed("Pink", light = Color(0xFFB0327E), dark = Color(0xFFF778BA))
         val Teal = mixed("Teal", light = Color(0xFF0C6A84), dark = Color(0xFF22D3EE))
 
-        val all: List<AccentPalette> = listOf(Blue, Violet, Green, Orange, Pink, Teal)
+        /** Arasaka red: corporate crimson in light, a lit red on dark grounds. */
+        val Red = mixed("Red", light = Color(0xFFC8102E), dark = Color(0xFFFF6B7A))
+
+        val all: List<AccentPalette> = listOf(Blue, Violet, Green, Orange, Pink, Teal, Red)
 
         /** The palette called [name], or [Blue] for a name this version doesn't know. */
-        fun named(name: String?): AccentPalette = all.firstOrNull { it.name == name } ?: Blue
+        fun named(name: String?): AccentPalette = all.firstOrNull { it.name == name } ?: Red
 
         // The tints sit at Blue's alphas.
         private fun mixed(name: String, light: Color, dark: Color): AccentPalette {
