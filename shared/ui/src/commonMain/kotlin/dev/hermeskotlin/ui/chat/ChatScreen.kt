@@ -1957,14 +1957,9 @@ internal fun AppMark(size: Dp, glow: Boolean = true) {
         .size(size)
         .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
         .clip(shape)
-    val chosen = LocalAppMarkImage.current
+    val chosen = LocalAppMarkImage.current?.let { rememberImageBitmap(it, maxEdge = MARK_EDGE) }
     if (chosen != null) {
-        Image(
-            rememberImageBitmap(chosen, maxEdge = MARK_EDGE),
-            contentDescription = null,
-            modifier = modifier,
-            contentScale = ContentScale.Crop,
-        )
+        Image(chosen, contentDescription = null, modifier = modifier, contentScale = ContentScale.Crop)
     } else {
         Image(HeraldMark, contentDescription = null, modifier = modifier)
     }

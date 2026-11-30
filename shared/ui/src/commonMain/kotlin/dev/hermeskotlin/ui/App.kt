@@ -169,6 +169,7 @@ fun App(
     // The words dates and times are built from, in the app's language, for code that runs outside composition.
     TimeWords.current = rememberTimeWords()
     val settings = settingsStore.settings.collectAsStateWithLifecycle().value ?: return
+    val appMark = koinInject<AppMarkStore>().mark.collectAsStateWithLifecycle().value?.image
     if (isDesktop) EndVoiceWithSession(onSessionEnded)
     val dark = isDark(settings)
     LaunchedEffect(dark) { onDarkTheme(dark) }
