@@ -62,6 +62,7 @@ import dev.hermeskotlin.designsystem.components.Button
 import dev.hermeskotlin.ui.bots.StartOverDialog
 import dev.hermeskotlin.ui.bots.BotsViewModel
 import dev.hermeskotlin.ui.bots.LocalBotFaces
+import dev.hermeskotlin.core.settings.AppMarkStore
 import dev.hermeskotlin.ui.chat.ChatScreen
 import dev.hermeskotlin.ui.chat.GreetingPlaces
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -184,6 +185,7 @@ fun App(
         LaunchedEffect(ground) { onBackground(ground) }
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
+            LocalAppMarkImage provides appMark,
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,
@@ -285,6 +287,7 @@ private fun schemeFor(settings: AppSettings, dark: Boolean): ColorScheme = when 
 @Composable
 fun HeraldTheme(content: @Composable () -> Unit) {
     val settings = koinInject<SettingsStore>().settings.collectAsStateWithLifecycle().value ?: return
+    val appMark = koinInject<AppMarkStore>().mark.collectAsStateWithLifecycle().value?.image
     val palette = AccentPalette.named(settings.accent)
     val density = LocalDensity.current
     // Each window's own count of its open dialogs.
@@ -294,6 +297,7 @@ fun HeraldTheme(content: @Composable () -> Unit) {
         // caller's to put under its title bar.
         CompositionLocalProvider(
             LocalAccentPalette provides palette,
+            LocalAppMarkImage provides appMark,
             LocalAppSettings provides settings,
             LocalCodeWrap provides settings.wrapCode,
             LocalGlow provides settings.glow,

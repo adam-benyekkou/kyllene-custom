@@ -1,4 +1,4 @@
-package dev.hermeskotlin.ui.bots
+package dev.hermeskotlin.ui.components
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -20,7 +20,11 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
 @Composable
-actual fun rememberBotPicturePicker(onPicked: (ByteArray) -> Unit, onError: (String) -> Unit): () -> Unit {
+actual fun rememberSquarePicturePicker(
+    title: String,
+    onPicked: (ByteArray) -> Unit,
+    onError: (String) -> Unit,
+): () -> Unit {
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     val picked by rememberUpdatedState(onPicked)

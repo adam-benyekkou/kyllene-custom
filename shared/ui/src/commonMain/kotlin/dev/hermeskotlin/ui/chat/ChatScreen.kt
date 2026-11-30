@@ -91,6 +91,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import kotlin.math.roundToInt
@@ -108,6 +109,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Ellipsis
 import dev.hermeskotlin.designsystem.HeraldBrandBlue
 import dev.hermeskotlin.designsystem.HeraldMark
+import dev.hermeskotlin.ui.LocalAppMarkImage
 import dev.hermeskotlin.designsystem.components.commitComposingOnEnter
 import dev.hermeskotlin.designsystem.components.glow
 import dev.hermeskotlin.designsystem.components.halo
@@ -1944,19 +1946,32 @@ private fun Modifier.marksOnHover(index: Int, onMark: ((Int) -> Unit)?): Modifie
         }
     }
 
-/** The app's mark: the summit at dawn in a rounded square, as on the launcher, with its glow under it unless it's small. */
+/**
+ * The app's mark: the picture the user chose, or the summit at dawn, in a rounded square as on the launcher, with
+ * its glow under it unless it's small.
+ */
 @Composable
 internal fun AppMark(size: Dp, glow: Boolean = true) {
     val shape = RoundedCornerShape(size * 0.29f)
-    Image(
-        HeraldMark,
-        contentDescription = null,
-        modifier = Modifier
-            .size(size)
-            .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
-            .clip(shape),
-    )
+    val modifier = Modifier
+        .size(size)
+        .then(if (glow) Modifier.glow(shape, bubbleGlow(HeraldBrandBlue)) else Modifier)
+        .clip(shape)
+    val chosen = LocalAppMarkImage.current
+    if (chosen != null) {
+        Image(
+            rememberImageBitmap(chosen, maxEdge = MARK_EDGE),
+            contentDescription = null,
+            modifier = modifier,
+            contentScale = ContentScale.Crop,
+        )
+    } else {
+        Image(HeraldMark, contentDescription = null, modifier = modifier)
+    }
 }
+
+/** The chosen mark is kept at 256 px; this edge decodes it sharp on the widest screen that shows it. */
+private const val MARK_EDGE = 256
 
 /** A pill on the empty chat: an accent icon and a label on a ringed surface. */
 @Composable

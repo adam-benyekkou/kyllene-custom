@@ -24,6 +24,7 @@ import dev.hermeskotlin.core.push.PushApi
 import dev.hermeskotlin.core.push.PushSetup
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.settings.CallTarget
+import dev.hermeskotlin.core.settings.AppMarkStore
 import dev.hermeskotlin.core.settings.InMemoryBlobFile
 import dev.hermeskotlin.core.settings.SettingsStore
 import dev.hermeskotlin.core.settings.WallpaperStore
@@ -102,7 +103,7 @@ class CallTargetPickerTest {
         val push = PushSetup(PushApi(connection), NoPushKeys, connection, GatewayRepository(disk), store, scope) { "Test" }
         val viewModel = SettingsViewModel(
             store, auth, probe, ConnectionCheck(probe, auth, { _, _ -> error("Unexpected socket") }),
-            push, WallpaperStore(InMemoryBlobFile(), scope), ProfilesApi(client), SessionsApi(client),
+            push, WallpaperStore(InMemoryBlobFile(), scope), AppMarkStore(InMemoryBlobFile(), scope), ProfilesApi(client), SessionsApi(client),
             NextPromptApi(client, PluginsApi(client)),
         )
         var selected: CallTarget? = null

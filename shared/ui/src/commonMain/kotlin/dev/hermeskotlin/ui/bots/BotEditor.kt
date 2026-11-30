@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import dev.hermeskotlin.designsystem.components.VerticalScrollbar
 import androidx.compose.ui.focus.FocusRequester
 import dev.hermeskotlin.ui.isDesktop
+import dev.hermeskotlin.ui.components.rememberSquarePicturePicker
 import dev.hermeskotlin.ui.inbox.Words
 import dev.hermeskotlin.ui.inbox.text
 import dev.hermeskotlin.ui.resources.*
@@ -157,7 +158,8 @@ fun BotEditor(
     var color by remember { mutableStateOf(current?.color) }
     var picture by remember(bot?.name) { mutableStateOf<ByteArray?>(null) }
     var pictureError by remember(bot?.name) { mutableStateOf<String?>(null) }
-    val pickPicture = rememberBotPicturePicker(
+    val pickPicture = rememberSquarePicturePicker(
+        title = stringResource(Res.string.bots_photo_dialog_title),
         onPicked = { picked ->
             picture = picked
             pictureError = null

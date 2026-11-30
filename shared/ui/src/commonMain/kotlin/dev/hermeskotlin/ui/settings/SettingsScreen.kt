@@ -123,6 +123,7 @@ import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.LayoutGrid
 import com.composables.icons.lucide.Languages
 import androidx.compose.runtime.saveable.rememberSaveable
+import dev.hermeskotlin.ui.components.rememberSquarePicturePicker
 import dev.hermeskotlin.ui.gateways.savedLabel
 import dev.hermeskotlin.ui.LanguagePageReturn
 import dev.hermeskotlin.ui.rememberLanguageChoice
@@ -267,6 +268,16 @@ fun SettingsScreen(
     val push by viewModel.pushStatus.collectAsStateWithLifecycle()
     val pushTest by viewModel.pushTest.collectAsStateWithLifecycle()
     val wallpaper by viewModel.wallpaper.collectAsStateWithLifecycle()
+    val appMark by viewModel.appMark.collectAsStateWithLifecycle()
+    var appMarkError by remember { mutableStateOf<String?>(null) }
+    val chooseAppMark = rememberSquarePicturePicker(
+        title = stringResource(Res.string.settings_mark_dialog_title),
+        onPicked = {
+            appMarkError = null
+            viewModel.setAppMark(it)
+        },
+        onError = { appMarkError = it },
+    )
     var wallpaperError by remember { mutableStateOf<String?>(null) }
     val chooseWallpaper = rememberWallpaperPicker(
         onPicked = {
@@ -313,6 +324,14 @@ fun SettingsScreen(
         wallpaper = rememberWallpaperBitmap(wallpaper),
         hasWallpaper = wallpaper != null,
         wallpaperError = wallpaperError,
+        appMark = appMark?.let { rememberWallpaperBitmap(it) },
+        hasAppMark = appMark != null,
+        appMarkError = appMarkError,
+        onChooseAppMark = chooseAppMark,
+        onRemoveAppMark = {
+            appMarkError = null
+            viewModel.removeAppMark()
+        },
         onChooseWallpaper = chooseWallpaper,
         onRemoveWallpaper = {
             wallpaperError = null
@@ -469,6 +488,11 @@ internal fun SettingsView(
     onPushUpdate: () -> Unit = {},
     /** The chat background, once decoded. */
     wallpaper: ImageBitmap? = null,
+    appMark: ImageBitmap? = null,
+    hasAppMark: Boolean = appMark != null,
+    appMarkError: String? = null,
+    onChooseAppMark: () -> Unit = {},
+    onRemoveAppMark: () -> Unit = {},
     hasWallpaper: Boolean = wallpaper != null,
     wallpaperError: String? = null,
     onChooseWallpaper: () -> Unit = {},
@@ -576,6 +600,27 @@ internal fun SettingsView(
                     Divider()
                     Field(stringResource(Res.string.settings_text_size), detail = if (isDesktop) stringResource(Res.string.settings_text_size_desktop_detail) else stringResource(Res.string.settings_text_size_detail)) {
                         TextSizeSlider(settings.textSize, onSelect = { size -> onUpdate { it.copy(textSize = size) } })
+                    }
+                    Divider()
+                    Field(stringResource(Res.string.settings_mark), detail = stringResource(Res.string.settings_mark_detail)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                            if (appMark != null) {
+                                val shape = RoundedCornerShape(Theme[radii][radiusMedium])
+                                Image(
+                                    appMark,
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.size(44.dp).clip(shape),
+                                )
+                            }
+                            Button(stringResource(if (hasAppMark) Res.string.settings_mark_replace else Res.string.settings_mark_choose), onClick = onChooseAppMark)
+                            if (hasAppMark) {
+                                Button(stringResource(Res.string.settings_mark_remove), onClick = onRemoveAppMark)
+                            }
+                        }
+                        if (appMarkError != null) {
+                            CopyableOnDesktop { Text(appMarkError, style = Theme[typography][bodySmall], color = Theme[colors][danger]) }
+                        }
                     }
                     Divider()
                     Field(stringResource(Res.string.settings_chat_background), detail = stringResource(Res.string.settings_chat_background_detail)) {

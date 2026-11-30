@@ -5,6 +5,7 @@ import dev.hermeskotlin.core.auth.LoopbackReceiver
 import dev.hermeskotlin.core.cache.KeystoreSealer
 import dev.hermeskotlin.core.cache.Sealer
 import dev.hermeskotlin.core.cache.offlineDatabase
+import dev.hermeskotlin.core.settings.AppMarkStore
 import dev.hermeskotlin.core.settings.WallpaperStore
 import dev.hermeskotlin.core.storage.FileBlobFile
 import dev.hermeskotlin.core.storage.desktopKeyValueStore
@@ -36,6 +37,7 @@ actual val platformModule: Module = module {
     // No app link to send the browser back to: its tab says it's done.
     single<LoopbackReceiver> { LoopbackHttpReceiver(returnUri = null) }
     single { WallpaperStore(FileBlobFile(File(appDataDir, "wallpaper.jpg")), get()) }
+    single { AppMarkStore(FileBlobFile(File(appDataDir, "app-mark.png")), get()) }
     // Native recording and playback are Linux and Windows backends; live calls remain separate.
     single<VoiceRecorder> {
         if (nativeDesktopAudio()) LinuxVoiceRecorder(::WebRtcMicrophone) else NoVoiceRecorder

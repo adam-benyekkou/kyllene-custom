@@ -1,4 +1,4 @@
-package dev.hermeskotlin.ui.bots
+package dev.hermeskotlin.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -10,7 +10,6 @@ import dev.hermeskotlin.ui.chat.fromDialog
 import dev.hermeskotlin.ui.chat.jpeg
 import dev.hermeskotlin.ui.chat.openFiles
 import dev.hermeskotlin.ui.resources.Res
-import dev.hermeskotlin.ui.resources.bots_photo_dialog_title
 import dev.hermeskotlin.ui.resources.bots_photo_read_failed
 import dev.hermeskotlin.ui.resources.bots_photo_too_large
 import kotlinx.coroutines.Dispatchers
@@ -19,14 +18,17 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.getString
 
 @Composable
-actual fun rememberBotPicturePicker(onPicked: (ByteArray) -> Unit, onError: (String) -> Unit): () -> Unit {
+actual fun rememberSquarePicturePicker(
+    title: String,
+    onPicked: (ByteArray) -> Unit,
+    onError: (String) -> Unit,
+): () -> Unit {
     val picked = rememberUpdatedState(onPicked)
     val failed = rememberUpdatedState(onError)
     val scope = rememberCoroutineScope()
     return remember {
         {
             scope.launch {
-                val title = getString(Res.string.bots_photo_dialog_title)
                 val file = fromDialog { openFiles(title, multiple = false, IMAGE_EXTENSIONS) }
                     .getOrElse { return@launch failed.value(getString(Res.string.bots_photo_read_failed)) }
                     .firstOrNull() ?: return@launch

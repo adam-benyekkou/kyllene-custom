@@ -22,6 +22,7 @@ import dev.hermeskotlin.core.profiles.ProfilesApi
 import dev.hermeskotlin.core.sessions.SessionsApi
 import dev.hermeskotlin.core.settings.AppSettings
 import dev.hermeskotlin.core.settings.SettingsStore
+import dev.hermeskotlin.core.settings.AppMarkStore
 import dev.hermeskotlin.core.settings.WallpaperStore
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,6 +70,7 @@ class SettingsViewModel(
     private val connectionCheck: ConnectionCheck,
     private val push: PushSetup,
     private val wallpapers: WallpaperStore,
+    private val appMarks: AppMarkStore,
     private val profilesApi: ProfilesApi,
     private val sessionsApi: SessionsApi,
     private val nextPrompt: NextPromptApi,
@@ -79,6 +81,14 @@ class SettingsViewModel(
         wallpapers.wallpaper.map { it?.image }.stateIn(viewModelScope, SharingStarted.Eagerly, wallpapers.wallpaper.value?.image)
 
     fun setWallpaper(image: ByteArray) = wallpapers.set(image)
+
+    /** The app's own mark's encoded image, or null when it draws the summit. */
+    val appMark: StateFlow<ByteArray?> =
+        appMarks.mark.map { it?.image }.stateIn(viewModelScope, SharingStarted.Eagerly, appMarks.mark.value?.image)
+
+    fun setAppMark(image: ByteArray) = appMarks.set(image)
+
+    fun removeAppMark() = appMarks.clear()
 
     fun removeWallpaper() = wallpapers.clear()
 

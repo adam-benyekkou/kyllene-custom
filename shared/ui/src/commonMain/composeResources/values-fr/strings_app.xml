@@ -199,6 +199,12 @@
     <string name="plugins_page_failed">Impossible d’ouvrir la page.</string>
     <string name="app_open_link">Ouvrir le lien</string>
     <string name="app_copy_link">Copier le lien</string>
+    <string name="settings_mark">Marque de l’application</string>
+    <string name="settings_mark_detail">L’image affichée sur une conversation vide, à la place du sommet.</string>
+    <string name="settings_mark_choose">Choisir une image</string>
+    <string name="settings_mark_replace">Changer l’image</string>
+    <string name="settings_mark_remove">Redessiner le sommet</string>
+    <string name="settings_mark_dialog_title">Marque de l’application</string>
     <string name="wallpaper_dialog_title">Fond de discussion</string>
     <string name="wallpaper_dialog_failed">Impossible d’ouvrir la boîte de dialogue des fichiers.</string>
     <string name="wallpaper_too_large">Cette photo est trop grande ou illisible.</string>
