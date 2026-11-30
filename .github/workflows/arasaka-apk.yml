@@ -39,10 +39,12 @@ jobs:
           -Dorg.gradle.jvmargs="-Xmx4g"
           :shared:designsystem:testAndroidHostTest
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx6g" :androidApp:assembleDebug
+      # The `dev` variant installs beside the official app (applicationId `dev.herald.android.dev`) with the
+      # debug key, so the phone keeps its sign-in and the GitHub build stays untouched.
+      - name: Build the dev APK
+        run: ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx6g" :androidApp:assembleDev
 
       - uses: actions/upload-artifact@v4
         with:
           name: kyllene-arasaka-debug
-          path: androidApp/build/outputs/apk/debug/*.apk
+          path: androidApp/build/outputs/apk/dev/*.apk
